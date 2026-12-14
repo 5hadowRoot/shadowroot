@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShadowRoot — CTF Player &amp; Security Research Portfolio</title>
+    <meta
+      name="description"
+      content="Beyond the Flags — A personal CTF portfolio, technical cybersecurity writeups, and OSINT research notes by ShadowRoot, Founding Member of FL4GHUN73RS."
+    />
+    <meta name="theme-color" content="#080812" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ShadowRoot" />
+    <meta property="og:title" content="ShadowRoot — CTF Player &amp; Security Research Portfolio" />
+    <meta
+      property="og:description"
+      content="Beyond the Flags — A personal CTF portfolio, technical cybersecurity writeups, and OSINT research notes by ShadowRoot, Founding Member of FL4GHUN73RS."
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ShadowRoot — CTF Player &amp; Security Research Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Beyond the Flags — A personal CTF portfolio, technical cybersecurity writeups, and OSINT research notes by ShadowRoot, Founding Member of FL4GHUN73RS."
+    />
+
+    <!-- Typography: Bricolage Grotesque (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-flash theme initialization (defaults to dark mode) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('shadowroot-theme');
+          var theme = stored === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Baseline WebSite & Person JSON-LD (enriched per-route at runtime) -->
+    <script type="application/ld+json" id="sr-base-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "ShadowRoot",
+            "description": "Beyond the Flags — A Journey Through CTFs & Cybersecurity."
+          },
+          {
+            "@type": "Person",
+            "name": "ShadowRoot",
+            "jobTitle": "CTF Player & OSINT Enthusiast",
+            "memberOf": {
+              "@type": "Organization",
+              "name": "FL4GHUN73RS"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#F8F6FF] text-[#130F26] dark:bg-[#080812] dark:text-[#F4F2FF] antialiased selection:bg-[#8B5CF6]/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

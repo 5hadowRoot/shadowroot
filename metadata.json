@@ -1,0 +1,6 @@
+{
+  "name": "ShadowRoot",
+  "description": "Beyond the Flags — A personal CTF portfolio, cybersecurity writeups, and OSINT research archive by ShadowRoot, Founding Member of FL4GHUN73RS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

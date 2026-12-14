@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #080812;
+  --color-midnight: #17132D;
+  --color-violet-core: #8B5CF6;
+  --color-lavender: #C4B5FD;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Optical compensation for light text on dark surfaces */
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    outline: 2px solid #8B5CF6;
+    outline-offset: 2px;
+  }
+}
+
+/* Futuristic Midnight Purple glassmorphism panels */
+.sr-glass {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(139, 92, 246, 0.16);
+  box-shadow: 0 1px 0 rgba(139, 92, 246, 0.05);
+}
+
+.dark .sr-glass {
+  background-color: rgba(23, 19, 45, 0.66);
+  border: 1px solid rgba(196, 181, 253, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(196, 181, 253, 0.06),
+    0 8px 28px -18px rgba(8, 8, 18, 0.85);
+}
+
+.sr-glass-interactive {
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sr-glass-interactive:hover {
+  border-color: rgba(139, 92, 246, 0.52);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -16px rgba(139, 92, 246, 0.28);
+}
+
+.dark .sr-glass-interactive:hover {
+  border-color: rgba(139, 92, 246, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(196, 181, 253, 0.12),
+    0 14px 34px -16px rgba(139, 92, 246, 0.32);
+}
+
+/* Subtle sci-fi coordinate grid & atmospheric violet field */
+.sr-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(109, 40, 217, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(109, 40, 217, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 82% 6%, rgba(139, 92, 246, 0.11), transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(139, 92, 246, 0.07), transparent 40%);
+  background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
+}
+
+.dark .sr-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(196, 181, 253, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 181, 253, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 84% 6%, rgba(139, 92, 246, 0.2), transparent 44%),
+    radial-gradient(circle at 14% 88%, rgba(196, 181, 253, 0.08), transparent 40%);
+  background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
+}
+
+/* Subtle sci-fi corner-bracket HUD accent for focal panels */
+.sr-hud-frame {
+  position: relative;
+}
+
+.sr-hud-frame::before,
+.sr-hud-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(139, 92, 246, 0.55);
+}
+
+.sr-hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid rgba(139, 92, 246, 0.65);
+  border-left: 2px solid rgba(139, 92, 246, 0.65);
+  border-top-left-radius: 12px;
+}
+
+.sr-hud-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid rgba(139, 92, 246, 0.65);
+  border-right: 2px solid rgba(139, 92, 246, 0.65);
+  border-bottom-right-radius: 12px;
+}
+
+/* Glowing Flag Card (specifically requested for writeup flags) */
+.sr-flag-card {
+  box-shadow: 0 0 32px -6px rgba(139, 92, 246, 0.42);
+}
+
+.dark .sr-flag-card {
+  box-shadow: 0 0 40px -6px rgba(139, 92, 246, 0.5);
+}
+
+/* Respect user reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean documentation output for Print / Save as PDF */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-full {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  pre {
+    background: #0b0b12 !important;
+    color: #4ade80 !important;
+    border: 1px solid #374151 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,22 @@
+[build]
+  # If this project lives inside a "website/" subfolder of your GitHub repository,
+  # uncomment the base line below or set Base directory = website in the Netlify UI:
+  # base = "website"
+  command = "npm run build"
+  publish = "dist"
+
+# Clean client-side routing for all ShadowRoot pages and Markdown slugs
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Privacy-friendly security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
